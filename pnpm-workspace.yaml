@@ -1,0 +1,8 @@
+allowBuilds:
+  esbuild: true
+  electron: true
+  electron-winstaller: false
+  "@libsql/client": true
+  libsql: true
+  "@tailwindcss/oxide": true
+  sharp: true

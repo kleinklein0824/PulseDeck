@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+data/
+*.db
+*.db-wal
+*.db-shm
+desktop-stage/
+release/
+*.exe
+*.blockmap
+.env
+.env.local
+.env.*.local
+*.tsbuildinfo
+next-env.d.ts

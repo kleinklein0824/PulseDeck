@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>PulseDeck 实时战报</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        overflow: hidden;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+        color: #f4f4f5;
+        user-select: none;
+        -webkit-font-smoothing: antialiased;
+      }
+      .shell {
+        padding: 8px;
+        width: 100%;
+        height: 100%;
+      }
+      .card {
+        position: relative;
+        width: 100%;
+        border-radius: 14px;
+        background: rgba(13, 17, 23, 0.96);
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(16, 185, 129, 0.08);
+        overflow: hidden;
+        cursor: pointer;
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+        transition:
+          opacity 220ms cubic-bezier(0.23, 1, 0.32, 1),
+          transform 220ms cubic-bezier(0.23, 1, 0.32, 1),
+          border-color 180ms ease;
+      }
+      .card[data-visible='true'] {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      .card:hover {
+        border-color: rgba(52, 211, 153, 0.35);
+      }
+      .accent-bar {
+        height: 3px;
+        width: 100%;
+        background: linear-gradient(90deg, #10b981, #2dd4bf, #38bdf8);
+      }
+      .accent-bar[data-severity='celebration'] {
+        background: linear-gradient(90deg, #f59e0b, #fbbf24, #10b981);
+      }
+      .accent-bar[data-severity='info'] {
+        background: linear-gradient(90deg, #38bdf8, #6366f1, #2dd4bf);
+      }
+      .body {
+        padding: 12px 14px 11px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 2px 7px;
+        border-radius: 999px;
+        font-size: 10.5px;
+        font-weight: 600;
+        background: rgba(16, 185, 129, 0.14);
+        color: #34d399;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        white-space: nowrap;
+      }
+      .badge[data-severity='celebration'] {
+        background: rgba(245, 158, 11, 0.16);
+        color: #fbbf24;
+        border-color: rgba(245, 158, 11, 0.35);
+      }
+      .badge[data-severity='info'] {
+        background: rgba(56, 189, 248, 0.14);
+        color: #7dd3fc;
+        border-color: rgba(56, 189, 248, 0.3);
+      }
+      .badge-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 999px;
+        background: currentColor;
+      }
+      .time {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 10px;
+        color: #71717a;
+      }
+      .close-btn {
+        width: 22px;
+        height: 22px;
+        border: none;
+        border-radius: 6px;
+        background: transparent;
+        color: #71717a;
+        font-size: 15px;
+        line-height: 1;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 140ms ease, color 140ms ease;
+      }
+      .close-btn:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: #fafafa;
+      }
+      .title-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .title {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #fafafa;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .subtitle {
+        font-size: 11px;
+        color: #a1a1aa;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .metric-box {
+        border-radius: 9px;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        padding: 7px 9px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+      .metric-label {
+        font-size: 10px;
+        color: #a1a1aa;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px;
+      }
+      .metric-tag {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 9px;
+        padding: 0 4px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.06);
+        color: #d4d4d8;
+      }
+      .metric-row {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        min-width: 0;
+      }
+      .metric-val {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: 16px;
+        font-weight: 700;
+        color: #fafafa;
+        letter-spacing: -0.02em;
+      }
+      .delta-pill {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: 10.5px;
+        font-weight: 600;
+        padding: 1px 5px;
+        border-radius: 5px;
+        background: rgba(16, 185, 129, 0.18);
+        color: #34d399;
+      }
+      .metric-sub {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 10px;
+        color: #71717a;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .highlights {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .hl-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 11px;
+        padding: 3px 6px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.025);
+      }
+      .hl-left {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+      .hl-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        flex-shrink: 0;
+      }
+      .hl-name {
+        color: #e4e4e7;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .hl-delta {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: 10.5px;
+        font-weight: 600;
+        color: #34d399;
+        flex-shrink: 0;
+      }
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 10px;
+        color: #71717a;
+      }
+      .progress-track {
+        height: 2px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05);
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 100%;
+        background: rgba(52, 211, 153, 0.65);
+        transform-origin: left center;
+        transform: scaleX(1);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .card {
+          transition: opacity 120ms ease;
+          transform: none;
+        }
+        .card[data-visible='true'] {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <div id="card" class="card" role="button" tabindex="0" aria-label="打开 PulseDeck 查看详情">
+        <div id="accentBar" class="accent-bar"></div>
+        <div class="body">
+          <div class="header">
+            <div class="header-left">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="17"
+                height="17"
+                viewBox="0 0 256 256"
+                fill="none"
+                style="flex-shrink: 0"
+              >
+                <rect x="12" y="12" width="232" height="232" rx="54" fill="#151D26" stroke="#334155" stroke-width="6" />
+                <path d="M44 132 L72 132 L94 92 L128 160 L174 76" stroke="#10B981" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="54" y="194" width="148" height="17" rx="8.5" fill="#2DD4BF" />
+              </svg>
+              <span id="badge" class="badge">
+                <span class="badge-dot"></span>
+                <span id="badgeText">实时战报</span>
+              </span>
+              <span id="clock" class="time"></span>
+            </div>
+            <button id="closeBtn" class="close-btn" type="button" aria-label="关闭弹窗">×</button>
+          </div>
+
+          <div class="title-wrap">
+            <div id="title" class="title">PulseDeck 数据已刷新</div>
+            <div id="subtitle" class="subtitle">正在同步多平台统计...</div>
+          </div>
+
+          <div class="metrics">
+            <div class="metric-box">
+              <div class="metric-label">
+                <span>截止目前累计</span>
+              </div>
+              <div class="metric-row">
+                <span id="totalVal" class="metric-val">0</span>
+                <span id="deltaBadge" class="delta-pill" style="display: none"></span>
+              </div>
+              <div id="starsSub" class="metric-sub">★ 0</div>
+            </div>
+
+            <div class="metric-box">
+              <div class="metric-label">
+                <span id="todayLabel">今日新增</span>
+                <span id="todayTag" class="metric-tag" style="display: none"></span>
+              </div>
+              <div class="metric-row">
+                <span id="todayVal" class="metric-val" style="color: #34d399">+0</span>
+              </div>
+              <div id="todaySub" class="metric-sub">实时增量监控中</div>
+            </div>
+          </div>
+
+          <div id="highlights" class="highlights" style="display: none"></div>
+
+          <div class="footer">
+            <span>PulseDeck 实时脉冲监控</span>
+            <span>点击查看详情 →</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const cardEl = document.getElementById('card');
+        const accentBar = document.getElementById('accentBar');
+        const badgeEl = document.getElementById('badge');
+        const badgeTextEl = document.getElementById('badgeText');
+        const clockEl = document.getElementById('clock');
+        const closeBtn = document.getElementById('closeBtn');
+        const titleEl = document.getElementById('title');
+        const subtitleEl = document.getElementById('subtitle');
+        const totalValEl = document.getElementById('totalVal');
+        const deltaBadgeEl = document.getElementById('deltaBadge');
+        const starsSubEl = document.getElementById('starsSub');
+        const todayLabelEl = document.getElementById('todayLabel');
+        const todayTagEl = document.getElementById('todayTag');
+        const todayValEl = document.getElementById('todayVal');
+        const todaySubEl = document.getElementById('todaySub');
+        const highlightsEl = document.getElementById('highlights');
+        const progressFillEl = document.getElementById('progressFill');
+
+        let currentRoute = '/';
+        let animFrame = null;
+        let durationMs = 10000;
+        let remainingMs = 10000;
+        let lastTickMs = 0;
+        let isHovering = false;
+
+        function fmtNum(n) {
+          if (typeof n !== 'number' || Number.isNaN(n)) return '0';
+          return new Intl.NumberFormat('en-US').format(Math.round(n));
+        }
+
+        function stopProgressLoop() {
+          if (animFrame !== null) {
+            cancelAnimationFrame(animFrame);
+            animFrame = null;
+          }
+        }
+
+        function startProgressLoop(ms) {
+          stopProgressLoop();
+          durationMs = Math.max(2000, ms || 10000);
+          remainingMs = durationMs;
+          lastTickMs = performance.now();
+          progressFillEl.style.transform = 'scaleX(1)';
+
+          function tick(now) {
+            const dt = now - lastTickMs;
+            lastTickMs = now;
+            if (!isHovering) {
+              remainingMs = Math.max(0, remainingMs - dt);
+              const ratio = Math.max(0, Math.min(1, remainingMs / durationMs));
+              progressFillEl.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+            }
+            if (remainingMs > 0) {
+              animFrame = requestAnimationFrame(tick);
+            }
+          }
+          animFrame = requestAnimationFrame(tick);
+        }
+
+        function renderPayload(payload) {
+          if (!payload) return;
+          currentRoute = payload.targetRoute || '/';
+          const sev = payload.severity || 'positive';
+          accentBar.setAttribute('data-severity', sev);
+          badgeEl.setAttribute('data-severity', sev);
+          badgeTextEl.textContent = payload.badgeText || '实时战报';
+
+          const dt = new Date(payload.createdAtMs || Date.now());
+          clockEl.textContent = dt.toLocaleTimeString('zh-CN', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+          });
+
+          titleEl.textContent = payload.title || 'PulseDeck 数据已更新';
+          subtitleEl.textContent = payload.subtitle || '';
+
+          totalValEl.textContent = fmtNum(payload.totalCumulative || 0);
+          const deltaDownloads = Number(payload.deltaDownloads || 0);
+          if (deltaDownloads > 0) {
+            deltaBadgeEl.style.display = 'inline-block';
+            deltaBadgeEl.textContent = '+' + fmtNum(deltaDownloads);
+          } else {
+            deltaBadgeEl.style.display = 'none';
+            deltaBadgeEl.textContent = '';
+          }
+
+          const totalStars = Number(payload.totalStars || 0);
+          const deltaStars = Number(payload.deltaStars || 0);
+          starsSubEl.textContent =
+            deltaStars > 0
+              ? '★ ' + fmtNum(totalStars) + ' (+' + fmtNum(deltaStars) + ')'
+              : '★ ' + fmtNum(totalStars);
+
+          const todayDownloads = Number(payload.todayDownloads || 0);
+          const latestDay = Number(payload.latestCompletedDayDownloads || 0);
+          if (todayDownloads === 0 && latestDay > 0) {
+            todayLabelEl.textContent = '最新日增';
+            todayTagEl.style.display = 'inline-block';
+            todayTagEl.textContent = payload.latestCompletedDayDate
+              ? String(payload.latestCompletedDayDate).slice(5)
+              : '昨日';
+            todayValEl.textContent = '+' + fmtNum(latestDay);
+            todaySubEl.textContent = '今日实时 +0';
+          } else {
+            todayLabelEl.textContent = '今日新增';
+            todayTagEl.style.display = 'none';
+            todayTagEl.textContent = '';
+            todayValEl.textContent = '+' + fmtNum(todayDownloads);
+            todaySubEl.textContent =
+              latestDay > 0 ? '昨日完整日 +' + fmtNum(latestDay) : '今日实时新增';
+          }
+
+          while (highlightsEl.firstChild) {
+            highlightsEl.removeChild(highlightsEl.firstChild);
+          }
+          const list = Array.isArray(payload.highlights) ? payload.highlights.slice(0, 3) : [];
+          if (list.length > 0) {
+            highlightsEl.style.display = 'flex';
+            for (const item of list) {
+              const row = document.createElement('div');
+              row.className = 'hl-item';
+
+              const left = document.createElement('div');
+              left.className = 'hl-left';
+
+              const dot = document.createElement('span');
+              dot.className = 'hl-dot';
+              dot.style.backgroundColor = item.platformColor || '#10B981';
+
+              const name = document.createElement('span');
+              name.className = 'hl-name';
+              name.textContent = item.identifier || item.label || '';
+
+              left.appendChild(dot);
+              left.appendChild(name);
+
+              const right = document.createElement('span');
+              right.className = 'hl-delta';
+              if (item.deltaDownloads > 0) {
+                right.textContent = '+' + fmtNum(item.deltaDownloads);
+              } else if (item.deltaStars > 0) {
+                right.textContent = '★ +' + fmtNum(item.deltaStars);
+              } else if (item.newVersion) {
+                right.textContent = 'v' + String(item.newVersion);
+              } else if (item.newRank) {
+                right.textContent = '#' + String(item.newRank);
+              } else {
+                right.textContent = '已更新';
+              }
+
+              row.appendChild(left);
+              row.appendChild(right);
+              highlightsEl.appendChild(row);
+            }
+          } else {
+            highlightsEl.style.display = 'none';
+          }
+
+          cardEl.setAttribute('data-visible', 'false');
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              cardEl.setAttribute('data-visible', 'true');
+            });
+          });
+
+          startProgressLoop((payload.durationSec || 10) * 1000);
+        }
+
+        cardEl.addEventListener('mouseenter', () => {
+          isHovering = true;
+          window.pulsedeckPopup?.setHovering(true);
+        });
+        cardEl.addEventListener('mouseleave', () => {
+          isHovering = false;
+          lastTickMs = performance.now();
+          window.pulsedeckPopup?.setHovering(false);
+        });
+
+        cardEl.addEventListener('click', () => {
+          window.pulsedeckPopup?.openApp(currentRoute);
+        });
+
+        closeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          stopProgressLoop();
+          window.pulsedeckPopup?.dismiss();
+        });
+
+        window.pulsedeckPopup?.onData(renderPayload);
+      })();
+    </script>
+  </body>
+</html>

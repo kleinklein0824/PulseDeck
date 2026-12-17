@@ -1,0 +1,53 @@
+appId: com.pulsedeck.monitor.v04
+productName: PulseDeck
+copyright: "Copyright © 2026 Kleinwu (@kleinklein0824). Licensed under MIT."
+directories:
+  output: release
+files:
+  - electron/**/*
+  - package.json
+  - LICENSE
+  - NOTICE
+extraFiles:
+  - from: LICENSE
+    to: LICENSE
+  - from: NOTICE
+    to: NOTICE
+extraResources:
+  - from: desktop-stage/standalone
+    to: standalone
+    filter:
+      - "**/*"
+afterPack: scripts/after-pack.cjs
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+    - target: dir
+      arch:
+        - x64
+  icon: electron/icon.ico
+  legalTrademarks: "PulseDeck by Kleinwu (MIT License)"
+  signExecutable: false
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: PulseDeck
+  license: LICENSE
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  installerLanguages:
+    - zh_CN
+    - en_US
+  language: "2052"
+  artifactName: PulseDeck-Setup-${version}-github-auth.exe
+portable:
+  artifactName: PulseDeck-Portable-${version}-github-auth.exe
+asar: true

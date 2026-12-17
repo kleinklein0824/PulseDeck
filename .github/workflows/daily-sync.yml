@@ -1,0 +1,33 @@
+name: Daily Metrics Sync
+
+on:
+  schedule:
+    # Run daily at UTC 01:30 (09:30 Beijing Time) after npm/npmmirror UTC归档
+    - cron: '30 1 * * *'
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: 'Run historical backfill for pending targets'
+        type: boolean
+        default: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - name: Run PulseDeck Collector CLI
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_AUTH_TOKEN: ${{ secrets.DATABASE_AUTH_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm sync -- ${{ inputs.backfill == true && '--backfill' || '' }}

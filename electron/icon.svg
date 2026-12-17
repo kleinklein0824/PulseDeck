@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="pdTileBg" x1="12" y1="12" x2="244" y2="244" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#151D26"/>
+      <stop offset="100%" stop-color="#080B10"/>
+    </linearGradient>
+    <linearGradient id="pdTileRim" x1="12" y1="12" x2="244" y2="244" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4B6175"/>
+      <stop offset="55%" stop-color="#273445"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <radialGradient id="pdAuraEmerald" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(116 138) scale(112)">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pdAuraCyan" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(178 86) scale(92)">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pdAuraGold" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(198 56) scale(64)">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pdBrandStroke" x1="44" y1="120" x2="174" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="52%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="pdDockFill" x1="54" y1="202.5" x2="202" y2="202.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="52%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="pdAreaWash" x1="109" y1="76" x2="109" y2="185" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.02"/>
+    </linearGradient>
+    <radialGradient id="pdStarFill" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(198 56) scale(22)">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="42%" stop-color="#FEF9C3"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </radialGradient>
+    <filter id="pdGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Obsidian glass squircle tile -->
+  <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#pdTileBg)"/>
+  <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#pdAuraEmerald)"/>
+  <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#pdAuraCyan)"/>
+  <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#pdAuraGold)"/>
+
+  <!-- Telemetry radar arcs -->
+  <circle cx="128" cy="128" r="58" stroke="#94A3B8" stroke-opacity="0.085" stroke-width="1.2"/>
+  <circle cx="128" cy="128" r="90" stroke="#94A3B8" stroke-opacity="0.085" stroke-width="1.2"/>
+
+  <!-- Area chart wash beneath the pulse curve -->
+  <path d="M44 132 L72 132 L94 92 L128 160 L174 76 L174 185 L44 185 Z" fill="url(#pdAreaWash)"/>
+
+  <!-- Luminous Deck download dock -->
+  <rect x="54" y="194" width="148" height="17" rx="8.5" fill="url(#pdDockFill)"/>
+  <rect x="56" y="195.5" width="144" height="4" rx="2" fill="#ECFDF5" fill-opacity="0.28"/>
+
+  <!-- Hero Download-Pulse Breakout ribbon -->
+  <path
+    d="M44 132 L72 132 L94 92 L128 160 L174 76"
+    stroke="url(#pdBrandStroke)"
+    stroke-width="21"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    filter="url(#pdGlow)"
+  />
+  <path
+    d="M44 132 L72 132 L94 92 L128 160 L174 76"
+    stroke="#ECFDF5"
+    stroke-opacity="0.32"
+    stroke-width="6.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Telemetry Star Peak (GitHub Stars & milestone spark) -->
+  <path
+    d="M198 34 Q198 56 220 56 Q198 56 198 78 Q198 56 176 56 Q198 56 198 34 Z"
+    fill="url(#pdStarFill)"
+    filter="url(#pdGlow)"
+  />
+
+  <!-- Crisp glass rim bevel -->
+  <rect x="13.2" y="13.2" width="229.6" height="229.6" rx="52.8" stroke="url(#pdTileRim)" stroke-width="2.4"/>
+</svg>
