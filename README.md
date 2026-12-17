@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./docs/media/pulsedeck-banner.png" alt="PulseDeck v0.4 Banner" width="100%" />
+<img src="./docs/media/pulsedeck-banner.png" alt="PulseDeck v0.4.0 OpenMotion 宣传片封面" width="100%" />
 
 # PulseDeck v0.4.0
 
@@ -22,10 +22,14 @@
 ## 🎬 产品宣传片与实机动态预览
 
 <div align="center">
-  <img src="./docs/media/pulsedeck-preview.gif" alt="PulseDeck v0.4 Demo Preview" width="92%" />
+  <img src="./docs/media/pulsedeck-preview.gif" alt="PulseDeck v0.4.0 OpenMotion 实机动态预览（25.7 秒节选）" width="92%" />
 </div>
 
-> 🎥 **完整 1080p 高清宣传片（含实机 `PulseDeck.exe` 交互演示）**：已在 [GitHub Release v0.4.0](https://github.com/kleinklein0824/PulseDeck/releases/tag/v0.4.0) 随安装包一同附带发布（文件名：`PulseDeck-v0.4.0-Promo-Bilibili-1080p.mp4`），欢迎下载或前往 B 站观看高清原画！
+> 🎥 **[观看完整 1080p 宣传片（2 分 33.6 秒）](https://github.com/kleinklein0824/PulseDeck/releases/download/v0.4.0/PulseDeck-v0.4.0-Promo-OpenMotion-1080p30.mp4)**
+>
+> **OpenMotion 重制版** · 1920×1080 / 30 fps · 21 个场景、18 条本机 `PulseDeck.exe` 实机录屏，含原创版式、动态图形与配乐。也已作为 `PulseDeck-v0.4.0-Promo-OpenMotion-1080p30.mp4` 随 [GitHub Release v0.4.0](https://github.com/kleinklein0824/PulseDeck/releases/tag/v0.4.0) 发布。
+>
+> 制作方式、镜头时间表与验收边界见 [宣传片与验收说明](./docs/promo.md)。成片 SHA-256：`01d1b7bc02781ad20b8b84905354b90554b3da8c2a7daa39ecbfc5199bca94d5`。
 
 ---
 
