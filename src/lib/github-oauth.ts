@@ -65,11 +65,14 @@ export type DeviceFlowPollResult =
 
 export function buildGitHubOAuthScopes(opts: {
   includePrivateRepos?: boolean;
+  includePublicRepoTraffic?: boolean;
   includeGist?: boolean;
 }): string[] {
   const scopes = ['read:user'];
   if (opts.includePrivateRepos) {
     scopes.push('repo');
+  } else if (opts.includePublicRepoTraffic) {
+    scopes.push('public_repo');
   }
   if (opts.includeGist) {
     scopes.push('gist');
@@ -226,6 +229,7 @@ interface DeviceCodeApiResponse {
 export async function startGitHubDeviceFlow(opts: {
   clientId: string;
   includePrivateRepos?: boolean;
+  includePublicRepoTraffic?: boolean;
   includeGist?: boolean;
 }): Promise<DeviceFlowStartResult> {
   const clientId = opts.clientId.trim();
@@ -235,6 +239,7 @@ export async function startGitHubDeviceFlow(opts: {
 
   const scopes = buildGitHubOAuthScopes({
     includePrivateRepos: opts.includePrivateRepos,
+    includePublicRepoTraffic: opts.includePublicRepoTraffic,
     includeGist: opts.includeGist,
   });
 

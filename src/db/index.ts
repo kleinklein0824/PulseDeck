@@ -285,6 +285,31 @@ CREATE TABLE IF NOT EXISTS live_events (
 );
 CREATE INDEX IF NOT EXISTS idx_live_events_created_at ON live_events(created_at);
 CREATE INDEX IF NOT EXISTS idx_live_events_unread ON live_events(is_read);
+
+CREATE TABLE IF NOT EXISTS github_traffic_daily (
+  id TEXT PRIMARY KEY,
+  repo_slug TEXT NOT NULL,
+  metric_date TEXT NOT NULL,
+  views_count INTEGER NOT NULL DEFAULT 0,
+  views_uniques INTEGER NOT NULL DEFAULT 0,
+  clones_count INTEGER NOT NULL DEFAULT 0,
+  clones_uniques INTEGER NOT NULL DEFAULT 0,
+  captured_at INTEGER NOT NULL DEFAULT (unixepoch() * 1000)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_gh_traffic_daily_repo_date ON github_traffic_daily(repo_slug, metric_date);
+CREATE INDEX IF NOT EXISTS idx_gh_traffic_daily_repo ON github_traffic_daily(repo_slug);
+
+CREATE TABLE IF NOT EXISTS github_traffic_referrers (
+  id TEXT PRIMARY KEY,
+  repo_slug TEXT NOT NULL,
+  referrer TEXT NOT NULL,
+  views_count INTEGER NOT NULL DEFAULT 0,
+  views_uniques INTEGER NOT NULL DEFAULT 0,
+  snapshot_date TEXT NOT NULL,
+  captured_at INTEGER NOT NULL DEFAULT (unixepoch() * 1000)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_gh_traffic_ref_repo_source ON github_traffic_referrers(repo_slug, referrer);
+CREATE INDEX IF NOT EXISTS idx_gh_traffic_ref_repo ON github_traffic_referrers(repo_slug);
 `;
 
 export async function ensureSchema(): Promise<void> {

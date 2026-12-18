@@ -115,10 +115,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 PulseDeck
               </span>
               <span
-                title="PulseDeck v0.4.0 · GitHub Auth"
+                title="PulseDeck v0.4.1 · Authenticity Audit"
                 className="hidden sm:inline-flex text-[11px] font-mono px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--fg-muted)] whitespace-nowrap"
               >
-                v0.4
+                v0.4.1
               </span>
             </Link>
           </div>

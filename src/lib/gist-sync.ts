@@ -144,7 +144,7 @@ export function serializeGistConfigPayload(input: {
 }): GistConfigPayload {
   return GistConfigPayloadSchema.parse({
     schemaVersion: GIST_CONFIG_SCHEMA_VERSION,
-    appVersion: '0.4.0',
+    appVersion: '0.4.1',
     exportedAt: new Date().toISOString(),
     projects: input.projects.map((p) => ({
       slug: p.slug,

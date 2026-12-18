@@ -2,13 +2,13 @@
 
 <img src="./docs/media/pulsedeck-banner.png" alt="PulseDeck v0.4.0 OpenMotion 宣传片封面" width="100%" />
 
-# PulseDeck v0.4.0
+# PulseDeck v0.4.1
 
 **面向开源作者与独立开发者的全渠道下载量 & Star 实时监控台**
 
-[![Version](https://img.shields.io/badge/version-v0.4.0-10B981?style=flat-square)](https://github.com/kleinklein0824/PulseDeck/releases/tag/v0.4.0)
+[![Version](https://img.shields.io/badge/version-v0.4.1-10B981?style=flat-square)](https://github.com/kleinklein0824/PulseDeck/releases/tag/v0.4.1)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0A84FF?style=flat-square)](./LICENSE)
-[![Platform](https://img.shields.io/badge/Windows-.exe%20Installer%20%26%20Portable-5856D6?style=flat-square)](https://github.com/kleinklein0824/PulseDeck/releases/tag/v0.4.0)
+[![Platform](https://img.shields.io/badge/Windows-.exe%20Installer%20%26%20Portable-5856D6?style=flat-square)](https://github.com/kleinklein0824/PulseDeck/releases/tag/v0.4.1)
 [![Stack](https://img.shields.io/badge/Next.js%2016-Electron%20%2B%20SQLite-18181B?style=flat-square)](#%E6%8A%80%E6%9C%AF%E6%9E%B6%E6%9E%84)
 
 统一聚合 **GitHub Releases / Stars、npm、npmmirror（国内镜像）、dsh-market、VS Code Marketplace 与 Open VSX** 数据趋势、项目自动排名、发版拉动归因与桌面原生实时脉冲提示。
@@ -30,6 +30,23 @@
 > **OpenMotion 重制版** · 1920×1080 / 30 fps · 21 个场景、18 条本机 `PulseDeck.exe` 实机录屏，含原创版式、动态图形与配乐。也已作为 `PulseDeck-v0.4.0-Promo-OpenMotion-1080p30.mp4` 随 [GitHub Release v0.4.0](https://github.com/kleinklein0824/PulseDeck/releases/tag/v0.4.0) 发布。
 >
 > 制作方式、镜头时间表与验收边界见 [宣传片与验收说明](./docs/promo.md)。成片 SHA-256：`01d1b7bc02781ad20b8b84905354b90554b3da8c2a7daa39ecbfc5199bca94d5`。
+
+---
+
+## ✨ v0.4.1 新增亮点：真实度审计与 GitHub Traffic 独立人数归档
+
+在不改动现有总览大盘数字、实时脉冲与桌面端核心体验的前提下，新增独立页面 **「真实度审计」(`/authenticity`)**，专治开源下载数据中的“npm 爬虫底噪”与“作者自测干扰”：
+
+- **🛡️ 渠道纯净度分层与去噪估算引擎**
+  - 自动区分高信噪比渠道（`npmmirror`、`GitHub Releases`、`VS Code`、`Open VSX`）与高底噪渠道（`npm`）。
+  - 基于非发版/非运营标注静默期分位数剥离 npm 常态爬虫底噪（带热门包上限保护，避免误伤大流量项目）；在发版窗口检测孤立爬虫尖峰并削峰，同时完整保留多渠道共振带来的真实增长。
+  - 提供 **严格挤水分 / 均衡推荐 / 宽松去噪** 三档预设、**下载水分拆解瀑布图**与 **A–D 四维真实度评分**。
+- **✂️ 作者维护与自测扣减器**
+  - 支持按项目配置「每次发版默认自测扣减次数（npmmirror / GitHub Releases / npm）」及按日期手动登记临时调试/CI 扣减记录，重算净下载量。
+- **👥 GitHub Traffic 官方去重独立人数永久归档（Uniques）**
+  - 支持在 GitHub Device Flow 中勾选最小权限 `public_repo`（或 `repo`），按需拉取自己仓库的 `Views Uniques`、`Clones Uniques` 与 `Top Referrers`，突破 GitHub 官方仅保留 14 天的限制，永久沉淀至本地 SQLite。
+- **📝 简历 / README 客观口径生成器**
+  - 自动结合原始分发量、高信噪比净量、估算实在区间与 GitHub Traffic 独立人数，生成 **README 展示版 / 求职简历严谨版 / 面试追问拆解要点**，一键复制不踩坑。
 
 ---
 
@@ -76,10 +93,10 @@
 
 ### 方式一：Windows 一键安装包 / 绿色便携版（推荐）
 
-无需安装 Node.js、pnpm 或 Docker，前往 [Releases v0.4.0](https://github.com/kleinklein0824/PulseDeck/releases/tag/v0.4.0) 下载：
+无需安装 Node.js、pnpm 或 Docker，前往 [Releases v0.4.1](https://github.com/kleinklein0824/PulseDeck/releases/tag/v0.4.1) 下载：
 
-- `PulseDeck-Setup-0.4.0-github-auth.exe`：**标准 Windows 安装向导**（支持自定义安装路径、创建桌面快捷方式，覆盖升级自动保留数据）。
-- `PulseDeck-Portable-0.4.0-github-auth.exe`：**单文件绿色便携版**（免安装双击即用）。
+- `PulseDeck-Setup-0.4.1-github-auth.exe`：**标准 Windows 安装向导**（支持自定义安装路径、创建桌面快捷方式，覆盖升级自动保留数据）。
+- `PulseDeck-Portable-0.4.1-github-auth.exe`：**单文件绿色便携版**（免安装双击即用）。
 
 本地 SQLite 数据持久化保存在 `%APPDATA%\pulsedeck-download-monitor\data\monitor.db`，可在软件右上角点击「数据目录」按钮一键直达。
 

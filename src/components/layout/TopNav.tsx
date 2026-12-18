@@ -15,6 +15,7 @@ import {
   Radar,
   ScrollText,
   Settings,
+  ShieldCheck,
 } from 'lucide-react';
 
 export interface NavItem {
@@ -37,6 +38,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: '/', label: '总览大盘', icon: Activity },
       { href: '/insights', label: '增长实验室', icon: Flame },
       { href: '/workbench', label: '智能研判', icon: Radar },
+      { href: '/authenticity', label: '真实度审计', icon: ShieldCheck },
       { href: '/explore', label: '生态榜单', icon: Compass },
       { href: '/compare', label: '对比分析', icon: GitCompare },
     ],

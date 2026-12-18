@@ -6,6 +6,7 @@ import { getEffectiveGithubOAuthClientId, setSetting } from '@/lib/settings';
 
 const StartSchema = z.object({
   includePrivateRepos: z.boolean().optional().default(false),
+  includePublicRepoTraffic: z.boolean().optional().default(false),
   includeGist: z.boolean().optional().default(false),
   clientId: z.string().trim().max(120).optional(),
 });
@@ -44,6 +45,7 @@ export async function POST(req: NextRequest) {
     const result = await startGitHubDeviceFlow({
       clientId: effectiveClientId,
       includePrivateRepos: parsed.data.includePrivateRepos,
+      includePublicRepoTraffic: parsed.data.includePublicRepoTraffic,
       includeGist: parsed.data.includeGist,
     });
     return NextResponse.json(result);

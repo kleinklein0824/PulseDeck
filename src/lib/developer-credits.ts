@@ -1,6 +1,6 @@
 export const DEVELOPER_CREDITS = Object.freeze({
   productName: 'PulseDeck',
-  version: '0.4.0',
+  version: '0.4.1',
   authorName: 'Kleinwu',
   githubLogin: 'kleinklein0824',
   githubUrl: 'https://github.com/kleinklein0824',

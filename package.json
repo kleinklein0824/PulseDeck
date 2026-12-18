@@ -1,6 +1,6 @@
 {
   "name": "pulsedeck-download-monitor",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Multi-channel plugin & npm download monitor with GitHub Star tracking",
   "license": "MIT",
   "author": {

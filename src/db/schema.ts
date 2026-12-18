@@ -294,3 +294,44 @@ export const liveEvents = sqliteTable(
     index('idx_live_events_unread').on(t.isRead),
   ]
 );
+
+/** 13. Permanent daily archive of GitHub Traffic unique visitors & clones (exceeding 14d API retention) */
+export const githubTrafficDaily = sqliteTable(
+  'github_traffic_daily',
+  {
+    id: text('id').primaryKey(),
+    repoSlug: text('repo_slug').notNull(),
+    metricDate: text('metric_date').notNull(),
+    viewsCount: integer('views_count').notNull().default(0),
+    viewsUniques: integer('views_uniques').notNull().default(0),
+    clonesCount: integer('clones_count').notNull().default(0),
+    clonesUniques: integer('clones_uniques').notNull().default(0),
+    capturedAt: integer('captured_at', { mode: 'timestamp_ms' })
+      .notNull()
+      .default(sql`(unixepoch() * 1000)`),
+  },
+  (t) => [
+    uniqueIndex('idx_gh_traffic_daily_repo_date').on(t.repoSlug, t.metricDate),
+    index('idx_gh_traffic_daily_repo').on(t.repoSlug),
+  ]
+);
+
+/** 14. Latest GitHub Traffic top referrers snapshot per repository */
+export const githubTrafficReferrers = sqliteTable(
+  'github_traffic_referrers',
+  {
+    id: text('id').primaryKey(),
+    repoSlug: text('repo_slug').notNull(),
+    referrer: text('referrer').notNull(),
+    viewsCount: integer('views_count').notNull().default(0),
+    viewsUniques: integer('views_uniques').notNull().default(0),
+    snapshotDate: text('snapshot_date').notNull(),
+    capturedAt: integer('captured_at', { mode: 'timestamp_ms' })
+      .notNull()
+      .default(sql`(unixepoch() * 1000)`),
+  },
+  (t) => [
+    uniqueIndex('idx_gh_traffic_ref_repo_source').on(t.repoSlug, t.referrer),
+    index('idx_gh_traffic_ref_repo').on(t.repoSlug),
+  ]
+);

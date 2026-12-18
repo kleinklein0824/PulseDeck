@@ -98,6 +98,7 @@ function GitHubConnectModalInner({
   const [editingClientId, setEditingClientId] = useState(false);
   const [savingClientId, setSavingClientId] = useState(false);
   const [includePrivateRepos, setIncludePrivateRepos] = useState(false);
+  const [includePublicRepoTraffic, setIncludePublicRepoTraffic] = useState(true);
   const [includeGist, setIncludeGist] = useState(true);
   const [startingFlow, setStartingFlow] = useState(false);
   const [deviceFlow, setDeviceFlow] = useState<DeviceFlowStartResult | null>(null);
@@ -133,6 +134,7 @@ function GitHubConnectModalInner({
 
   const effectiveClientId = clientIdDraft ?? status?.clientId ?? '';
   const hasRepoScope = Boolean(status?.profile?.scopes?.includes('repo'));
+  const hasPublicRepoScope = Boolean(status?.profile?.scopes?.includes('public_repo'));
   const hasGistScope = Boolean(status?.profile?.scopes?.includes('gist'));
 
   const effectiveNpmUser =
@@ -243,6 +245,7 @@ function GitHubConnectModalInner({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           includePrivateRepos,
+          includePublicRepoTraffic: includePrivateRepos ? false : includePublicRepoTraffic,
           includeGist,
           clientId: effectiveClientId.trim() || undefined,
         }),
@@ -655,6 +658,7 @@ function GitHubConnectModalInner({
                         type="button"
                         onClick={() => {
                           setIncludePrivateRepos(hasRepoScope);
+                          setIncludePublicRepoTraffic(hasPublicRepoScope || hasRepoScope || true);
                           setIncludeGist(hasGistScope);
                           setReauthorizing(true);
                         }}
@@ -846,12 +850,25 @@ function GitHubConnectModalInner({
                     <label className="flex items-start gap-2 text-xs cursor-pointer">
                       <input
                         type="checkbox"
+                        checked={includePrivateRepos || includePublicRepoTraffic}
+                        disabled={includePrivateRepos}
+                        onChange={(e) => setIncludePublicRepoTraffic(e.target.checked)}
+                        className="mt-0.5"
+                      />
+                      <span>
+                        <code className="font-mono font-medium">public_repo</code>（推荐 · 真实度审计）— 读取你名下公开仓库的 GitHub Traffic 独立访客与独立克隆人数（不访问私有仓库）
+                      </span>
+                    </label>
+
+                    <label className="flex items-start gap-2 text-xs cursor-pointer">
+                      <input
+                        type="checkbox"
                         checked={includePrivateRepos}
                         onChange={(e) => setIncludePrivateRepos(e.target.checked)}
                         className="mt-0.5"
                       />
                       <span>
-                        <code className="font-mono font-medium">repo</code>（可选）— 仅当需要同时扫描私有仓库时勾选
+                        <code className="font-mono font-medium">repo</code>（可选）— 仅当需要同时扫描私有仓库及读取私有仓库 Traffic 时勾选
                       </span>
                     </label>
 
