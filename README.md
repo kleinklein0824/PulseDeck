@@ -123,9 +123,9 @@ pnpm desktop:build
 
 ## 🧱 技术架构
 
-- **前端 & 服务端引擎**：Next.js 16 (App Router + Standalone) · React 19 · Tailwind CSS v4 · ECharts 5
+- **前端 & 服务端引擎**：Next.js 16 (App Router + Standalone) · React 19 · Tailwind CSS v4 · ECharts 6
 - **本地存储 & 同步**：SQLite / libSQL (`@libsql/client`) · Drizzle ORM · GitHub Device Flow & Gist Sync
-- **桌面壳封装**：Electron 35 · 系统托盘 & Windows 原生 Toast 通知 · electron-builder (NSIS / Portable)
+- **桌面壳封装**：Electron 45 · 系统托盘 & Windows 原生 Toast 通知 · electron-builder (NSIS / Portable)
 - **测试保障**：Vitest 单元测试覆盖计费去重、历史增量引擎、排行榜聚合、GitHub 扫描与 Gist 同步脱敏
 
 ---
